@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loan Management Information System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Login Page -->
+  <div class="login-container" id="login-container">
+    <h2>Loan Management System</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p>Don’t have an account? <a href="#" onclick="showSignup()">Sign Up</a></p>
+    <p id="login-error"></p>
+  </div>
+
+  <!-- Sign Up Page -->
+  <div class="signup-container" id="signup-container" style="display: none;">
+    <h2>Create Account</h2>
+    <input type="text" id="signup-name" placeholder="Full Name">
+    <input type="password" id="signup-password" placeholder="Password">
+    <button onclick="signup()">Sign Up</button>
+    <p>Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+    <p id="signup-error"></p>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div class="dashboard" id="admin-dashboard" style="display: none;">
+    <h2>Admin Dashboard</h2>
+    <button onclick="logout()">Logout</button>
+
+    <h3>All Loan Applications</h3>
+    <table id="loan-table">
+      <tr>
+        <th>User ID</th>
+        <th>User</th>
+        <th>Amount</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </table>
+
+    <h3>Reports</h3>
+    <button onclick="generateReport()">Download Report (CSV)</button>
+    <h4>Defaulters:</h4>
+    <ul id="defaulters-list"></ul>
+    <h4>Total Income Generated: <span id="total-income">0</span></h4>
+  </div>
+
+  <!-- User Dashboard -->
+  <div class="dashboard" id="user-dashboard" style="display: none;">
+    <h2>User Dashboard</h2>
+    <button onclick="logout()">Logout</button>
+
+    <h3>Monthly Contribution</h3>
+    <input type="number" id="contribution-amount" placeholder="Enter contribution">
+    <button onclick="makeContribution()">Contribute</button>
+    <ul id="contributions-list"></ul>
+
+    <h3>Apply for Loan</h3>
+    <input type="number" id="loan-amount" placeholder="Enter loan amount">
+    <button onclick="applyLoan()">Request Loan</button>
+    <ul id="user-loans"></ul>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
